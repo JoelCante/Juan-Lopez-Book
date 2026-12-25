@@ -1,0 +1,475 @@
+@media (min-width: 40.0625em) and (max-width: 56.25em) and (orientation: portrait) {
+  .container {
+    width: 90vw;
+    max-width: none;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding-top: 4vw;
+  }
+
+  .active-site-header {
+    padding-top: 2vw;
+    padding-bottom: 2vw;
+  }
+
+  .logo {
+    width: 11vw;
+  }
+
+  .main-nav li {
+    margin: 0 1.6vw;
+    padding: 0 0.5vw;
+    font-size: 1.7vw;
+  }
+
+  .hero {
+    height: 100svh;
+  }
+
+  .background-hero {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-layout {
+    height: 100%;
+    align-items: flex-start;
+  }
+
+  .hero-text-container {
+    width: 72vw;
+    margin-top: 18svh;
+  }
+
+  .ubication-label {
+    font-size: 1.8vw;
+  }
+
+  .hero-main-title {
+    font-size: 17vw;
+    line-height: 1.08;
+  }
+
+  /* Book en tablet vertical, como en móvil: Metrópolis tenue de fondo,
+     título grande y párrafo debajo, sin el edificio sólido a la derecha. */
+  .hero--compact {
+    height: 94svh;
+  }
+
+  .hero--compact .hero-text-container {
+    width: 82vw;
+    margin-top: 21svh;
+  }
+
+  .hero--compact .ubication-label {
+    font-size: 2.2vw;
+  }
+
+  .hero-title {
+    font-size: 17vw;
+    line-height: 1.08;
+  }
+
+  .hero--compact .subtitle-label {
+    font-size: 4vw;
+    text-align: right;
+    padding-right: 8%;
+  }
+
+  .hero--compact .description-paragraph {
+    width: 76vw;
+    margin-top: 27vw;
+    font-size: 2.3vw;
+    text-align: left;
+  }
+
+  .hero-image--book {
+    display: none;
+  }
+
+  .hero--compact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("images/site-images/metropolis.png");
+    background-size: 92vw auto;
+    background-position: center 20%;
+    background-repeat: no-repeat;
+    opacity: 0.22;
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .subtitle-label {
+    font-size: 3.4vw;
+  }
+
+  /* Foto completa 928 x 703: ancho anterior x 928/757 para
+     conservar el alto y el lugar de Juan; el extra sale por la derecha. */
+  .hero-image {
+    width: 107.9vw;
+    left: 14vw;
+    right: auto;
+    top: 45%;
+  }
+
+  .text-paragraph {
+    width: 62vw;
+    margin-top: 40vw;
+    font-size: 2.1vw;
+    line-height: 1.5;
+  }
+
+  .hero::after {
+    height: 35svh;
+  }
+
+  .text-categories {
+    margin: 8vw 0;
+  }
+
+  .categories {
+    width: 90%;
+    font-size: 6.2vw;
+  }
+
+  .section-menu {
+    padding: 12vw 0;
+  }
+
+  .section-title {
+    font-size: 11vw;
+  }
+
+  .section-menu-item img {
+    width: 2.2vw;
+    margin-left: 1.4vw;
+  }
+
+  .site-footer {
+    min-height: 16vw;
+    padding: 0 5vw;
+    font-size: 1.8vw;
+    gap: 3vw;
+    flex-wrap: wrap;
+  }
+
+  .social-links li {
+    padding: 0.7vw;
+  }
+}
+
+/* Smartphone */
+@media (max-width: 30em) {
+  .container {
+    width: 90vw;
+    max-width: none;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding-top: 4vw;
+  }
+
+  .active-site-header {
+    padding-top: 2vw;
+    padding-bottom: 2vw;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .menu-button {
+    display: block;
+    width: 7.6vw;
+  }
+
+  .menu-button button,
+  .menu-close button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    filter: invert(1);
+  }
+
+  .mobile-menu {
+    position: fixed;
+    top: 0;
+    right: 0;
+    z-index: 1001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    width: 90%;
+    height: 100dvh;
+    background-color: rgba(31, 31, 31, 0.85);
+    backdrop-filter: blur(2.5vw);
+    transform: translateX(100%);
+    visibility: hidden;
+    transition: transform 0.4s ease, visibility 0.4s ease;
+    border-left: 0.25vw solid #0000001c;
+  }
+
+  .mobile-menu.open {
+    transform: translateX(0);
+    visibility: visible;
+  }
+
+  .mobile-menu ul {
+    display: flex;
+    flex-direction: column;
+    gap: 7.6vw;
+    font-size: 8.1vw;
+    text-align: left;
+    letter-spacing: 0.1em;
+  }
+
+  .menu-close {
+    position: absolute;
+    top: 8.9vw;
+    right: 6.4vw;
+    width: 7.1vw;
+  }
+
+  .hero-text-container {
+    width: 100%;
+    margin-top: 28.5vw;
+  }
+
+  .ubication-label {
+    font-size: 3.6vw;
+  }
+
+  .hero-main-title {
+    font-size: 23.2vw;
+    line-height: 1.09375;
+  }
+
+  .subtitle-label {
+    font-size: 4.9vw;
+    text-align: right;
+    padding-right: 10%;
+  }
+
+  .hero-image {
+    width: 147.1vw;
+    top: 40%;
+    left: -20vw;
+    right: auto;
+  }
+
+  .text-paragraph {
+    text-align: center;
+    margin-top: 101.8vw;
+    width: 100%;
+  }
+
+  .text-categories {
+    margin: 12.7vw 0;
+  }
+
+  .categories {
+    font-size: 8.1vw;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 5.1vw;
+    margin-top: 20.4vw;
+  }
+
+  .section-menu {
+    padding: 12.2vw 0;
+  }
+
+  .section-menu-item {
+    padding: 2vw 0;
+    justify-content: center;
+    text-align: center;
+  }
+
+  .section-title {
+    font-size: 10vw;
+    text-align: center;
+    text-indent: 0.3em;
+  }
+
+  .section-menu-item img {
+    display: none;
+  }
+
+  .hero-title {
+    font-size: 17.8vw;
+  }
+
+  .text-container {
+    margin-top: 55%;
+  }
+
+  .description-paragraph {
+    margin-top: 35vw;
+  }
+
+  .site-footer {
+    flex-direction: column-reverse;
+    min-height: 30.5vw;
+    padding-bottom: 12.7vw;
+  }
+
+  .social-links {
+    margin: 5.1vw;
+  }
+
+  .hero-image--book {
+    display: none;
+  }
+
+  .hero--compact::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    background-image: url("images/site-images/metropolis.png");
+    background-size: 90vw auto;
+    background-position: center 18%;
+    background-repeat: no-repeat;
+    opacity: 0.22;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  /* Galería móvil: 2 columnas proporcionales */
+  .gallery {
+    grid-template-columns: 1fr;
+    gap: 5.1vw;
+    padding-bottom: 15.3vw;
+    margin-top: 12.7vw;
+  }
+
+  .gallery-item,
+  .gallery-item--featured {
+    grid-column: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery-session,
+  .gallery-category {
+    bottom: 2.5vw;
+    font-size: 3.5vw;
+  }
+
+  .gallery-session {
+    left: 2.5vw;
+  }
+
+  .gallery-category {
+    right: 2.5vw;
+  }
+}
+
+
+/* Modal en tablet vertical y móvil.
+   El móvil horizontal corto usa la composición de escritorio. */
+@media (max-width: 56.25em) and (orientation: portrait),
+       (max-width: 56.25em) and (min-height: 31.3125em) {
+  .modal {
+    grid-template-columns: 1fr;
+    gap: 6vw;
+    align-content: start;
+    padding-top: 18vw;
+    padding-bottom: 12vw;
+  }
+
+  .project-card {
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .project-title h2 {
+    font-size: 10vw;
+    margin-bottom: 3vw;
+  }
+
+  .hero-categories {
+    font-size: 3.5vw;
+  }
+
+  .project-description {
+    gap: 6vw;
+    margin: 8vw 0;
+    font-size: 4vw;
+  }
+
+  .navigation-bar {
+    padding: 2vw 5vw;
+  }
+
+  .left-nav,
+  .right-nav {
+    width: 12vw;
+    height: 12vw;
+    font-size: 8vw;
+  }
+
+  .pagination {
+    font-size: 4vw;
+  }
+
+  .modal-close {
+    top: 5vw;
+    right: 5vw;
+    width: 8vw;
+  }
+}
+
+
+/* Tablet vertical corta, como iPad mini 768 x 1024.
+   La Samsung vertical es más alta y conserva el bloque anterior. */
+@media (min-width: 40.0625em) and (max-width: 56.25em) and (orientation: portrait) and (min-aspect-ratio: 7/10) {
+  .hero-text-container {
+    margin-top: 13svh;
+  }
+
+  .hero-main-title {
+    font-size: 15vw;
+  }
+
+  .hero--compact .hero-text-container {
+    margin-top: 17svh;
+  }
+
+  .hero-title {
+    font-size: 15.5vw;
+  }
+
+  .hero--compact .description-paragraph {
+    margin-top: 21vw;
+  }
+
+  .hero-image {
+    width: 100.5vw;
+    left: 20vw;
+    right: auto;
+    top: 42%;
+  }
+
+  .text-paragraph {
+    margin-top: 34vw;
+  }
+}

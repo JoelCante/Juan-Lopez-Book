@@ -1,0 +1,734 @@
+:root {
+  --color-background: #1F1F1F;
+  --color-silver: #C7CCD6;
+  --color-text-gray: #A7AFBC;
+  --color-text-clear: #F4F6F8;
+  --color-blue: #0077FF;
+  --color-blue-low: #4886CD;
+  --font-body: "Manrope", sans-serif;
+  --font-display: "Playfair Display", serif;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-size: 1rem;
+  font-family: var(--font-body);
+  color: var(--color-text-clear);
+  background-color: var(--color-background);
+  overflow-x: hidden;
+  position: relative;
+}
+
+img {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+a {
+  text-decoration: none;
+  color: var(--color-text-clear);
+}
+
+ul {
+  list-style: none;
+}
+
+.container {
+  max-width: 63.625rem;
+  margin-inline: auto;
+}
+
+/* Header y menú */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 100;
+  margin-top: 1.875rem;
+  transition: background-color 0.5s ease;
+}
+
+.active-site-header {
+  background-color: rgba(31, 31, 31, 0.85);
+  backdrop-filter: blur(0.625rem);
+  margin-top: 0;
+}
+
+.active-site-header .logo {
+  transform: scale(0.8);
+}
+
+.header-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: block;
+  width: 5.3125rem;
+  transition: transform 0.5s ease;
+  transform-origin: left center;
+}
+
+.main-nav {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-left: auto;
+}
+
+.main-nav ul {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.main-nav li {
+  margin: 0 1.25rem;
+  padding: 0 0.3125rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  font-size: 0.875rem;
+}
+
+.main-nav a {
+  transition: color 0.5s ease;
+}
+
+.main-nav a:hover,
+.main-nav a.active,
+.mobile-menu a:hover,
+.mobile-menu a.active,
+.social-links a:hover {
+  color: var(--color-blue);
+}
+
+.main-nav a.active,
+.mobile-menu a.active {
+  font-weight: bold;
+}
+
+.menu-button,
+.mobile-menu {
+  display: none;
+}
+
+/* Hero */
+.hero {
+  width: 100vw;
+  height: auto;
+  position: relative;
+  overflow: hidden;
+}
+
+.background-hero {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100svh;
+  background-position: center;
+  background-size: cover;
+  background-repeat: no-repeat;
+  z-index: 0;
+}
+
+.backdrop-index{
+  background-image: url(images/site-images/hero-background.png);
+}
+
+.backdrop-book{
+  background-image: url(images/site-images/hero-book-background.png);
+}
+
+.hero-layout {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-start;
+  cursor: default;
+}
+
+.hero-text-container {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  width: 40%;
+  margin-top: 5rem;
+  position: relative;
+  z-index: 3;
+}
+
+.ubication-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 0.875rem;
+  color: var(--color-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}
+
+.hero-main-title {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 8rem;
+  color: var(--color-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.09375;
+}
+
+.subtitle-label {
+  font-family: var(--font-body);
+  font-weight: 500;
+  font-size: 1.5rem;
+  color: var(--color-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.5em;
+  text-align: right;
+}
+
+.hero-image {
+  width: 58rem;
+  height: auto;
+  position: absolute;
+  top: 12%;
+  left: 41%;
+  z-index: 1;
+}
+
+.hero-image--book {
+  width: 570px;
+  height: auto;
+  position: absolute;
+  top: 5%;
+  left: 55%;
+  z-index: 1;
+}
+
+.text-paragraph {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--color-text-gray);
+  letter-spacing: 0.1em;
+  margin-top: 5rem;
+  width: 130%;
+}
+
+/* Difuminado inferior: cubre fondo e imagen, no el texto */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 17.3125rem;
+  background: linear-gradient(
+    to bottom,
+    rgba(31, 31, 31, 0) 0%,
+    rgba(31, 31, 31, 0.72) 55%,
+    #1F1F1F 100%
+  );
+  pointer-events: none;
+  z-index: 2;
+}
+
+/*
+  Tablet horizontal y desktop proporcional.
+  Referencia: pantalla 1280 x 800, contenedor 1018.
+  El fondo ocupa todo el ancho. --u sigue el menor valor
+  entre ancho y alto, con la composición un 12% más grande
+  para que el texto no se vea pequeño frente a la foto. La foto
+  de Juan queda anclada a la composición, no al borde derecho:
+  conserva su lugar junto al texto y se ve completa, con ambas
+  manos, aunque la pantalla sea más ancha o más grande.
+  El hero conserva la proporción 1280 x 800 y no crece a lo
+  alto en pantallas más altas o en modo escritorio móvil: el
+  fondo y el degradado quedan pegados a la composición y la
+  siguiente sección aparece debajo, como en Apple.
+*/
+@media (min-width: 56.3125em), (orientation: landscape) and (min-width: 40.0625em) and (max-height: 31.25em) {
+  :root {
+    --u: min(0.0875vw, 0.14vh);
+  }
+
+  body {
+    font-size: calc(16 * var(--u));
+  }
+
+  .container {
+    width: calc(1018 * var(--u));
+    max-width: none;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding-top: calc(30 * var(--u));
+  }
+
+  .active-site-header {
+    padding-top: calc(12 * var(--u));
+    padding-bottom: calc(12 * var(--u));
+  }
+
+  .logo {
+    width: calc(85 * var(--u));
+  }
+
+  .main-nav li {
+    margin: 0 calc(20 * var(--u));
+    padding: 0 calc(5 * var(--u));
+    font-size: calc(14 * var(--u));
+  }
+
+  .hero {
+    width: 100vw;
+    height: min(100svh, 62.5vw);
+  }
+
+  .background-hero {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-layout {
+    height: 100%;
+  }
+
+  .hero-text-container {
+    width: calc(407 * var(--u));
+    margin-top: calc(80 * var(--u));
+  }
+
+  .ubication-label {
+    font-size: calc(14 * var(--u));
+  }
+
+  .hero-main-title {
+    font-size: calc(128 * var(--u));
+    line-height: calc(140 * var(--u));
+  }
+
+  /* Book: su título y el Metrópolis también siguen la composición,
+     no quedan fijos en px cuando cambia el tamaño de pantalla. */
+  .hero-title {
+    font-size: calc(85.714 * var(--u));
+    line-height: calc(93.75 * var(--u));
+  }
+
+  .hero-image--book {
+    width: calc(509 * var(--u));
+    top: calc(36 * var(--u));
+    left: calc(50% + 57.5 * var(--u));
+    right: auto;
+  }
+
+  .subtitle-label {
+    font-size: calc(24 * var(--u));
+  }
+
+  /* Foto completa 928 x 703: se conserva el alto que tenía la
+     anterior de 757 x 703 mostrada a 710 de ancho. El ancho extra
+     revela la otra mano en pantallas más largas sin achicar a Juan. */
+  .hero-image {
+    width: calc(870.4 * var(--u));
+    top: calc(96 * var(--u));
+    left: calc(50% - 138.5 * var(--u));
+    right: auto;
+  }
+
+  .text-paragraph {
+    margin-top: calc(80 * var(--u));
+    width: calc(529 * var(--u));
+  }
+
+  .hero::after {
+    height: calc(277 * var(--u));
+  }
+}
+
+.text-categories{
+  width: 100%;
+  height: auto;
+  margin: 3.125rem 0;
+}  
+
+.categories{
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 3rem;
+  color: var(--color-text-gray);
+  letter-spacing: 0.1em;
+  width: 65%;
+  text-transform: uppercase;
+ 
+}
+
+.border-bottom{
+  border-bottom: 0.0625rem solid var(--color-text-gray);
+}
+
+.text-blue{
+  color: var(--color-blue);
+}
+
+
+/* Menú de secciones de Inicio */
+.section-menu {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  padding: 6.25rem 0;
+}
+
+.section-menu-item {
+  display: flex;
+  align-items: center;
+  letter-spacing: 0.3em;
+}
+
+.section-title {
+  display: inline-block;
+  font-size: 6rem;
+  font-weight: bolder;
+  text-transform: uppercase;
+  background-size: 110%;
+  background-position: center;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  transition: transform 0.5s ease, background-size 0.4s ease;
+}
+
+.section-title--book {
+  background-image: url("images/site-images/mar.jpg");
+}
+
+.section-title--about {
+  background-image: url("images/site-images/mar.jpg");
+}
+
+.section-title--contact {
+  background-image: url("images/site-images/mar.jpg");
+}
+
+.section-menu-item:hover .section-title {
+  transform: scale(1.02);
+  transform-origin: left;
+  background-size: 140%;
+}
+
+.section-menu-item img {
+  width: 1rem;
+  margin-left: 0.625rem;
+}
+
+/* Footer */
+.site-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 7.5rem;
+  padding: 0 2.5rem;
+  font-size: 0.875rem;
+}
+
+.site-footer p,
+.site-footer a {
+  letter-spacing: 0.1em;
+}
+
+.social-links {
+  display: flex;
+  align-content: space-around;
+}
+
+.social-links li {
+  padding: 0.3125rem;
+}
+
+.social-links a {
+  transition: color 0.5s ease;
+}
+
+/* Secciones y footer proporcionales en pantallas grandes */
+@media (min-width: 56.3125em), (orientation: landscape) and (min-width: 40.0625em) and (max-height: 31.25em) {
+.text-categories {
+  margin: calc(50 * var(--u)) 0;
+}
+
+.categories {
+  font-size: calc(48 * var(--u));
+}
+
+.border-bottom {
+  border-bottom-width: calc(1 * var(--u));
+}
+
+.section-menu {
+  padding: calc(100 * var(--u)) 0;
+}
+
+.section-title {
+  font-size: calc(96 * var(--u));
+}
+
+.section-menu-item img {
+  width: calc(16 * var(--u));
+  margin-left: calc(10 * var(--u));
+}
+
+.site-footer {
+  min-height: calc(120 * var(--u));
+  padding: 0 calc(40 * var(--u));
+  font-size: calc(14 * var(--u));
+}
+
+.social-links li {
+  padding: calc(5 * var(--u));
+}
+}
+
+.hero-title {
+font-family: var(--font-display);
+font-weight: bold;
+font-size: 96px;
+color: var(--color-silver);
+text-transform: uppercase;
+letter-spacing: 0.02em;
+line-height: 1.09375;
+}
+
+/* Galería del Book */
+.gallery {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr;
+  grid-template-rows: 1fr 1fr;
+  gap: 16px;
+  padding: 0px 0px 100px 0px;
+}
+
+.gallery-item {
+  position: relative;
+  overflow: hidden;
+  cursor: crosshair;
+}
+
+.gallery-item--featured {
+  grid-row: span 2;
+}
+
+.gallery-item img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: brightness(90%);
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover img {
+  transform: scale(1.05);
+  filter: brightness(50%);
+}
+
+.gallery-session,
+.gallery-category {
+  position: absolute;
+  bottom: 15px;
+  z-index: 1;
+  color: var(--color-text-clear);
+  text-shadow: 0 1px 8px rgba(0, 0, 0, 0.5);
+}
+
+.gallery-session {
+  left: 15px;
+}
+
+.gallery-category {
+  right: 15px;
+}
+
+.modal-section.open {
+  display: block;
+}
+
+body.modal-open {
+  overflow: hidden;
+}
+
+.modal-section{
+  display: none;
+  position: fixed; 
+  inset: 0;
+  z-index: 2000;
+  overflow-y: auto;
+  background-color: #000000e3;
+  backdrop-filter: blur(20px);
+  color: var(--color-text-clear);
+}
+
+.modal{
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 4.2vw;
+  align-items: center;
+  min-height: 100vh;
+  padding-top:  4.2vw;
+
+}
+
+.slide-gallery {
+  position: relative;
+}
+
+.slider-viewport {
+  overflow: hidden;
+  aspect-ratio: 3 / 4 ;
+}
+
+.slider-track {
+  display: flex;
+  height: 100%;
+  transition: transform 0.5s ease;
+}
+
+.gallery-item-slide {
+  min-width: 100%;
+  height: 100%;
+}
+
+.gallery-item-slide img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Navegación sobre la parte baja de la imagen, con cristal difuminado. */
+.navigation-bar {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0.8vw 2.8vw;
+  color: white;
+  background: linear-gradient(to bottom, rgba(0, 0, 0, 0), rgba(0, 0, 0, 0.45));
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+  -webkit-mask-image: linear-gradient(to bottom, transparent, black 45%);
+  mask-image: linear-gradient(to bottom, transparent, black 45%);
+}
+
+.left-nav,
+.right-nav {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 2.2vw;
+  cursor: pointer;
+  position: relative;
+  width: 48px;
+  height: 48px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+}
+
+
+.left-nav::after,
+.right-nav::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.25);
+  transform: scale(0.6);
+  opacity: 0;
+  transition: transform 0.2s ease, opacity 0.2s ease;
+  pointer-events: none;
+}
+
+.left-nav:active::after,
+.right-nav:active::after {
+  transform: scale(1);
+  opacity: 1;
+}
+
+.project-card{
+  width: 100%;
+  max-height: 80vh;
+  overflow-y: auto;
+  padding-bottom: 40px;
+  scrollbar-width: none;
+  mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+  -webkit-mask-image: linear-gradient(to bottom, black 75%, transparent 100%);
+}
+
+.project-title h2 {
+  font-family: var(--font-display);
+  font-weight: 500;
+  font-size: 4.4vw;
+  margin-bottom: 2vw;
+}
+
+.project-description {
+  display: flex;
+  flex-direction: column;
+  gap: 5vw;
+  margin: 4vw 0vw;
+  font-size: 1.1vw;
+  line-height: 1.6;
+  letter-spacing: 0.1em;
+  color: var(--color-text-gray);
+}
+
+
+.project-description::-webkit-scrollbar {
+  display: none;
+}
+
+
+
+.pagination {
+  font-size: 1.1vw;
+}
+
+
+.modal-close {
+  position: fixed;
+  top: 2.5vw;
+  right: 2.5vw;
+  width: 2.5vw;
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+
+.modal-close img {
+  filter: invert(1);
+  width: 100%;
+}
+
+.hero-categories {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8em;
+  list-style: none;
+  color: var(--color-text-gray);
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+}

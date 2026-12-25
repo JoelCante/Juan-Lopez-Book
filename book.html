@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#253037">
+  <meta name="description" content="Juan López Fotografía. Fotografía de eventos, corporativa, moda y retrato en Madrid, España.">
+  <link rel="icon" type="image/png" href="images/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="script/main.js" defer></script>
+    <title>Juan López Fotografía | Inicio</title>
+</head>
+<body>
+<!-- Cabecera y menu flotante-->
+    <header class="site-header">
+        <div class="container header-content">
+          <a class="logo" href="index.html">
+            <img src="images/logos/logo-principal.png" alt="Juan López Fotografía">
+          </a>
+    
+          <nav class="main-nav" aria-label="Navegación principal">
+            <ul>
+              <li><a href="index.html" aria-current="page">Inicio</a></li>
+              <li><a class="active"  href="book.html">Book</a></li>
+              <li><a href="conoceme.html">Sobre mí</a></li>
+              <li><a href="contacto.html">Contacto</a></li>
+            </ul>
+          </nav>
+           
+          <div class="menu-button">
+            <button type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+              <img src="images/site-images/menu-icono.svg" alt="">
+            </button>
+          </div>
+        </div>
+      </header>
+
+<!--Menú móvil-->
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navegación móvil">
+        <ul>
+          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a class="active"  href="book.html">Book</a></li>
+          <li><a href="conoceme.html">Sobre mí</a></li>
+          <li><a href="contacto.html">Contacto</a></li>
+        </ul>
+    
+        <div class="menu-close">
+          <button type="button" aria-label="Cerrar menú">
+            <img src="images/site-images/close-icon.svg" alt="">
+          </button>
+        </div>
+      </nav>
+ 
+<!--Hero principal-->      
+<main>
+    <section class="hero hero--compact">
+        <div class="container hero-layout">
+           <div class="hero-text-container text-container">
+            <div class="title-container">
+                <p class="ubication-label">Madrid, España</p>
+                <h1 class="hero-title">
+                    book digital
+                </h1>
+                <p class="subtitle-label">Portafolio</p>
+            </div>
+
+            <p class="text-paragraph description-paragraph">Una selección de proyectos que reflejan mi manera de mirar: retratos con carácter, moda con identidad y eventos contados desde dentro. Cada sesión es una historia, y aquí están las que mejor me representan.</p>
+
+         
+         </div>
+       
+         <div class="hero-image--book">
+            <img src="images/site-images/metropolis.png" alt="Edificio metropolis by Juan Lopez">
+         </div> 
+       </div>
+  
+        <div class="background-hero backdrop-book"></div>    
+      </section>
+
+
+      <section class="gallery container" id="section-scroll">
+        <figure class="gallery-item gallery-item--featured" data-project="0">
+          <img src="images/gallery/proyecto-1/img1.jpg" alt="Fotografía destacada de la sesión 01" loading="lazy">
+          <span class="gallery-session" data-project="0">Sesión 01</span>
+          <span class="gallery-category">Moda</span>
+        </figure>
+        <figure class="gallery-item" data-project="1">
+          <img src="images/gallery/img2.jpg" alt="Fotografía de la sesión 02" loading="lazy">
+          <span class="gallery-session">Sesión 02</span>
+          <span class="gallery-category">Retrato</span>
+        </figure>
+        <figure class="gallery-item" data-project="2">
+          <img src="images/gallery/img3.jpg" alt="Fotografía de la sesión 03" loading="lazy">
+          <span class="gallery-session">Sesión 03</span>
+          <span class="gallery-category">Retrato</span>
+        </figure>
+        <figure class="gallery-item" data-project="3">
+          <img src="images/gallery/img4.jpg" alt="Fotografía de la sesión 04" loading="lazy">
+          <span class="gallery-session">Sesión 04</span>
+          <span class="gallery-category">Corporativa</span>
+        </figure>
+        <figure class="gallery-item" data-project="4">
+          <img src="images/gallery/img5.jpeg" alt="Fotografía de la sesión 05" loading="lazy">
+          <span class="gallery-session">Sesión 05</span>
+          <span class="gallery-category">Evento</span>
+        </figure>
+      </section>
+    </main>
+  
+    <section class="modal-section">
+      <div class="modal container">
+        <div class="slide-gallery">
+          <div class="slider-viewport">
+            <div class="slider-track">
+              <figure class="gallery-item-slide">
+                <img src="images/img-1.jpg" alt="Fotografía 1 de la sesión 01">
+              </figure>
+              <figure class="gallery-item-slide">
+                <img src="images/img-2.jpg" alt="Fotografía 2 de la sesión 01" loading="lazy">
+              </figure>
+              <figure class="gallery-item-slide">
+                <img src="images/img-3.jpg" alt="Fotografía 3 de la sesión 01" loading="lazy">
+              </figure>
+              <!-- y así hasta completar la sesión -->
+            </div>
+          </div>
+    
+          <div class="navigation-bar">
+            <button class="left-nav" type="button" aria-label="Imagen anterior">‹</button>
+            <span class="pagination">1/10</span>
+            <button class="right-nav" type="button" aria-label="Imagen siguiente">›</button>
+          </div>
+        </div>
+    
+        <div class="project-card">
+          <div class="project-title">
+            <h2>Sesión 01</h2>
+            <ul class="hero-categories">
+              <li>Moda</li>
+              <li aria-hidden="true">|</li>
+              <li>Ubicación</li>
+              <li aria-hidden="true">|</li>
+              <li>Fecha</li>
+            </ul>
+          </div>
+    
+          <div class="project-description">
+            <p>Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque. Ut diam quam, semper iaculis condimentum ac, vestibulum eu nisl.</p>
+            <p>Forem ipsum dolor sit amet, consectetur adipiscing elit. Nunc vulputate libero et velit interdum, ac aliquet odio mattis. Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos. Curabitur tempus urna at turpis condimentum lobortis. Ut commodo efficitur neque. Ut diam quam, semper iaculis condimentum ac, vestibulum eu nisl.</p>
+          </div>
+        </div>
+      </div>
+    
+      <button class="modal-close" type="button" aria-label="Cerrar modal">
+        <img src="images/site-images/close-icon.svg" alt="">
+      </button>
+    </section>
+  
+
+      <footer>
+        <div class="container site-footer">
+          <p>Madrid, España</p>
+          <p>©2026 Juan López Fotografía</p>
+          <ul class="social-links">
+            <li><a href="https://www.instagram.com/juan_lopez_fotografia">Instagram</a></li>
+            <li aria-hidden="true">|</li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </footer>
+
+</body>
+</html>
