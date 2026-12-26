@@ -336,7 +336,7 @@
     display: none;
   }
 
-  .hero--compact::before {
+  .metropolis-mobile::before {
     content: "";
     position: absolute;
     inset: 0;
@@ -347,6 +347,17 @@
     background-position: center 18%;
     background-repeat: no-repeat;
     opacity: 0.22;
+    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  .hero-image--about {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    pointer-events: none;
+    opacity: 0.5;
     mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
@@ -383,8 +394,7 @@
 
 /* Modal en tablet vertical y móvil.
    El móvil horizontal corto usa la composición de escritorio. */
-@media (max-width: 56.25em) and (orientation: portrait),
-       (max-width: 56.25em) and (min-height: 31.3125em) {
+@media (max-width: 56.25em) and (orientation: portrait) {
   .modal {
     grid-template-columns: 1fr;
     gap: 6vw;
@@ -434,7 +444,7 @@
   .modal-close {
     top: 5vw;
     right: 5vw;
-    width: 8vw;
+    width: 6vw;
   }
 }
 

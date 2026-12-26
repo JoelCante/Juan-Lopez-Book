@@ -28,6 +28,7 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
+  border-radius: 5px;
 }
 
 a {
@@ -148,6 +149,13 @@ ul {
   background-image: url(images/site-images/hero-book-background.png);
 }
 
+.backdrop-about{
+  background-image: url(images/site-images/hero-sobremi-background.png);
+}
+
+
+
+
 .hero-layout {
   display: flex;
   flex-direction: row;
@@ -195,6 +203,16 @@ ul {
   text-align: right;
 }
 
+.hero-title {
+  font-family: var(--font-display);
+  font-weight: bold;
+  font-size: 6rem;
+  color: var(--color-silver);
+  text-transform: uppercase;
+  letter-spacing: 0.02em;
+  line-height: 1.09375;
+}
+
 .hero-image {
   width: 58rem;
   height: auto;
@@ -213,6 +231,14 @@ ul {
   z-index: 1;
 }
 
+.hero-image--about {
+  position: absolute;
+  top: 5%;
+  left: 55%;
+  z-index: 1;
+  opacity: 0.5;
+}
+
 .text-paragraph {
   font-family: var(--font-body);
   font-weight: 300;
@@ -222,7 +248,6 @@ ul {
   width: 130%;
 }
 
-/* Difuminado inferior: cubre fondo e imagen, no el texto */
 .hero::after {
   content: "";
   position: absolute;
@@ -242,19 +267,8 @@ ul {
 
 /*
   Tablet horizontal y desktop proporcional.
-  Referencia: pantalla 1280 x 800, contenedor 1018.
-  El fondo ocupa todo el ancho. --u sigue el menor valor
-  entre ancho y alto, con la composición un 12% más grande
-  para que el texto no se vea pequeño frente a la foto. La foto
-  de Juan queda anclada a la composición, no al borde derecho:
-  conserva su lugar junto al texto y se ve completa, con ambas
-  manos, aunque la pantalla sea más ancha o más grande.
-  El hero conserva la proporción 1280 x 800 y no crece a lo
-  alto en pantallas más altas o en modo escritorio móvil: el
-  fondo y el degradado quedan pegados a la composición y la
-  siguiente sección aparece debajo, como en Apple.
 */
-@media (min-width: 56.3125em), (orientation: landscape) and (min-width: 40.0625em) and (max-height: 31.25em) {
+@media (orientation: landscape), (min-width: 75em) {
   :root {
     --u: min(0.0875vw, 0.14vh);
   }
@@ -320,11 +334,20 @@ ul {
     line-height: calc(140 * var(--u));
   }
 
-  /* Book: su título y el Metrópolis también siguen la composición,
-     no quedan fijos en px cuando cambia el tamaño de pantalla. */
   .hero-title {
     font-size: calc(85.714 * var(--u));
     line-height: calc(93.75 * var(--u));
+  }
+
+  .subtitle-label {
+    font-size: calc(24 * var(--u));
+  }
+
+  .hero-image {
+    width: calc(870.4 * var(--u));
+    top: calc(96 * var(--u));
+    left: calc(50% - 138.5 * var(--u));
+    right: auto;
   }
 
   .hero-image--book {
@@ -334,17 +357,10 @@ ul {
     right: auto;
   }
 
-  .subtitle-label {
-    font-size: calc(24 * var(--u));
-  }
-
-  /* Foto completa 928 x 703: se conserva el alto que tenía la
-     anterior de 757 x 703 mostrada a 710 de ancho. El ancho extra
-     revela la otra mano en pantallas más largas sin achicar a Juan. */
-  .hero-image {
-    width: calc(870.4 * var(--u));
-    top: calc(96 * var(--u));
-    left: calc(50% - 138.5 * var(--u));
+  .hero-image--about {
+    width: calc(509 * var(--u));
+    top: calc(36 * var(--u));
+    left: calc(50% + 57.5 * var(--u));
     right: auto;
   }
 
@@ -463,13 +479,17 @@ ul {
 }
 
 /* Secciones y footer proporcionales en pantallas grandes */
-@media (min-width: 56.3125em), (orientation: landscape) and (min-width: 40.0625em) and (max-height: 31.25em) {
+@media (orientation: landscape), (min-width: 75em) {
 .text-categories {
   margin: calc(50 * var(--u)) 0;
 }
 
 .categories {
   font-size: calc(48 * var(--u));
+}
+
+.personal-phrase{
+  font-size: calc(32 * var(--u));
 }
 
 .border-bottom {
@@ -500,16 +520,6 @@ ul {
 }
 }
 
-.hero-title {
-font-family: var(--font-display);
-font-weight: bold;
-font-size: 96px;
-color: var(--color-silver);
-text-transform: uppercase;
-letter-spacing: 0.02em;
-line-height: 1.09375;
-}
-
 /* Galería del Book */
 .gallery {
   display: grid;
@@ -523,6 +533,12 @@ line-height: 1.09375;
   position: relative;
   overflow: hidden;
   cursor: crosshair;
+  border-radius: 5px;
+  transition: transform 0.4s ease;
+}
+
+.gallery-item:hover {
+  transform: scale(1.02);
 }
 
 .gallery-item--featured {
@@ -584,8 +600,7 @@ body.modal-open {
   gap: 4.2vw;
   align-items: center;
   min-height: 100vh;
-  padding-top:  4.2vw;
-
+  padding:auto;
 }
 
 .slide-gallery {
@@ -594,7 +609,9 @@ body.modal-open {
 
 .slider-viewport {
   overflow: hidden;
-  aspect-ratio: 3 / 4 ;
+  aspect-ratio: 3 / 4;
+  border-radius: 5px;
+  background-position:bottom;
 }
 
 .slider-track {
@@ -680,6 +697,7 @@ body.modal-open {
 
 .project-title h2 {
   font-family: var(--font-display);
+  color: var(--color-text-gray);
   font-weight: 500;
   font-size: 4.4vw;
   margin-bottom: 2vw;
@@ -688,12 +706,13 @@ body.modal-open {
 .project-description {
   display: flex;
   flex-direction: column;
-  gap: 5vw;
+  gap: 2vw;
   margin: 4vw 0vw;
   font-size: 1.1vw;
-  line-height: 1.6;
-  letter-spacing: 0.1em;
+  font-family: var(--font-body);
+  font-weight: 300;
   color: var(--color-text-gray);
+  letter-spacing: 0.2em;
 }
 
 
@@ -712,7 +731,7 @@ body.modal-open {
   position: fixed;
   top: 2.5vw;
   right: 2.5vw;
-  width: 2.5vw;
+  width: 2vw;
   background: none;
   border: none;
   cursor: pointer;
@@ -731,4 +750,9 @@ body.modal-open {
   color: var(--color-text-gray);
   text-transform: uppercase;
   letter-spacing: 0.1em;
+}
+
+.personal-phrase{
+  font-size: calc(32 * var(--u));
+  margin-top: 5rem;
 }
