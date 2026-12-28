@@ -210,3 +210,21 @@ if (description) {
   description.addEventListener('scroll', checkDescriptionFade);
 }
 
+////// animaciones 
+// Aparición al hacer scroll
+const elementosReveal = document.querySelectorAll('.reveal, .gallery-item');
+
+if (elementosReveal.length > 0) {
+  document.body.classList.add('js-reveal');
+
+  const observador = new IntersectionObserver((entradas) => {
+    entradas.forEach((entrada) => {
+      if (entrada.isIntersecting) {
+        entrada.target.classList.add('visible');
+        observador.unobserve(entrada.target);
+      }
+    });
+  }, { threshold: 0.15 });
+
+  elementosReveal.forEach((elemento) => observador.observe(elemento));
+}
