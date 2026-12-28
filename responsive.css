@@ -216,8 +216,8 @@
     justify-content: center;
     width: 90%;
     height: 100dvh;
-    background-color: rgba(31, 31, 31, 0.85);
-    backdrop-filter: blur(2.5vw);
+    background-color: rgba(31, 31, 31, 0.478);
+    backdrop-filter: blur(5vw);
     transform: translateX(100%);
     visibility: hidden;
     transition: transform 0.4s ease, visibility 0.4s ease;
@@ -232,8 +232,9 @@
   .mobile-menu ul {
     display: flex;
     flex-direction: column;
-    gap: 7.6vw;
-    font-size: 8.1vw;
+    gap: 10vw;
+    font-size: 7vw;
+    text-transform: uppercase;
     text-align: left;
     letter-spacing: 0.1em;
   }
@@ -351,15 +352,56 @@
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
 
+  /* Sobre mí en móvil: título, imagen y frase, en ese orden. */
+  .hero:has(.hero-image--about) .hero-layout {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hero:has(.hero-image--about) .hero-text-container {
+    display: contents;
+  }
+
+  .hero:has(.hero-image--about) .title-container {
+    order: 1;
+    width: 90vw;
+    margin-top: 35vw;
+    position: relative;
+    z-index: 3;
+  }
+
   .hero-image--about {
-    content: "";
-    position: absolute;
-    inset: 0;
+    order: 2;
+    position: relative;
+    width: 150vw;
+    height: 120vw;
+    top: auto;
+    left: -34%;
+    right: auto;
+    margin: 8vw auto 0;
+    border: none;
     z-index: 1;
-    pointer-events: none;
-    opacity: 0.5;
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
+  }
+
+  /* El fondo del hero cubre todo el hero y se difumina hacia
+   el color del body, sin línea de división. */
+.hero:has(.hero-image--about) .background-hero {
+  height: 100%;
+  -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+  mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
+}
+
+.hero:has(.hero-image--about)::after {
+  height: 70vw;
+  z-index: 2;
+  pointer-events: none;
+}
+
+  .hero:has(.hero-image--about) .border-bottom {
+    order: 3;
+    width: 90vw;
+    position: relative;
+    z-index: 3;
   }
 
   /* Galería móvil: 2 columnas proporcionales */
@@ -388,6 +430,15 @@
 
   .gallery-category {
     right: 2.5vw;
+  }
+
+  .personal-phrase{
+    font-size: 5.5vw;
+    width: 100%;
+    text-align: center;
+    padding-bottom: 5.1vw;
+    margin-top: 15vw;
+    
   }
 }
 
@@ -446,6 +497,7 @@
     right: 5vw;
     width: 6vw;
   }
+
 }
 
 

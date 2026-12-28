@@ -28,7 +28,6 @@ img {
   display: block;
   max-width: 100%;
   height: auto;
-  border-radius: 5px;
 }
 
 a {
@@ -55,9 +54,10 @@ ul {
 }
 
 .active-site-header {
-  background-color: rgba(31, 31, 31, 0.85);
-  backdrop-filter: blur(0.625rem);
+  background-color: rgba(31, 31, 31, 0.478);
+  backdrop-filter: blur(0.7rem);
   margin-top: 0;
+  top: 0;
 }
 
 .active-site-header .logo {
@@ -232,11 +232,12 @@ ul {
 }
 
 .hero-image--about {
+  width: 570px;
+  height: auto;
   position: absolute;
-  top: 5%;
+  top: 0%;
   left: 55%;
   z-index: 1;
-  opacity: 0.5;
 }
 
 .text-paragraph {
@@ -358,9 +359,9 @@ ul {
   }
 
   .hero-image--about {
-    width: calc(509 * var(--u));
-    top: calc(36 * var(--u));
-    left: calc(50% + 57.5 * var(--u));
+    width: calc(650 * var(--u));
+    top: calc(90 * var(--u));
+    left: calc(45% + 57.5 * var(--u));
     right: auto;
   }
 
@@ -526,7 +527,7 @@ ul {
   grid-template-columns: 2fr 1fr 1fr;
   grid-template-rows: 1fr 1fr;
   gap: 16px;
-  padding: 0px 0px 100px 0px;
+  padding: 10px 0px 100px 0px;
 }
 
 .gallery-item {
@@ -648,6 +649,7 @@ body.modal-open {
   backdrop-filter: blur(8px);
   -webkit-mask-image: linear-gradient(to bottom, transparent, black 45%);
   mask-image: linear-gradient(to bottom, transparent, black 45%);
+  border-radius: 5px;
 }
 
 .left-nav,
@@ -697,7 +699,7 @@ body.modal-open {
 
 .project-title h2 {
   font-family: var(--font-display);
-  color: var(--color-text-gray);
+  color: var(--color-silver);
   font-weight: 500;
   font-size: 4.4vw;
   margin-bottom: 2vw;
@@ -711,8 +713,8 @@ body.modal-open {
   font-size: 1.1vw;
   font-family: var(--font-body);
   font-weight: 300;
-  color: var(--color-text-gray);
-  letter-spacing: 0.2em;
+  color: var(--color-silver);
+  letter-spacing: 0.15em;
 }
 
 
@@ -753,6 +755,107 @@ body.modal-open {
 }
 
 .personal-phrase{
-  font-size: calc(32 * var(--u));
+  font-family: var(--font-body);
+  font-weight: 300;
+  font-size: 2rem;
+  color: var(--color-text-gray);
+  letter-spacing: 0.1em;
   margin-top: 5rem;
+  padding-bottom: 1rem;
+  text-transform: uppercase;
+  width: 150%;
 }
+
+/* Animaciones suaves: entrada del hero, aparición al hacer scroll
+   y transición entre páginas. Sin abusar. */
+   @keyframes hero-entrada {
+    from {
+      opacity: 0;
+      transform: translateY(24px);
+    }
+    to {
+      opacity: var(--opacidad-final, 1);
+      transform: translateY(0);
+    }
+  }
+  
+  .hero .ubication-label,
+  .hero .hero-main-title,
+  .hero .hero-title,
+  .hero .subtitle-label,
+  .hero .text-paragraph,
+  .hero .description-paragraph,
+  .hero .hero-image,
+  .hero .hero-image--book,
+  .hero .hero-image--about,
+  .hero .personal-phrase {
+    animation: hero-entrada 0.9s ease both;
+  }
+  
+  .hero .hero-main-title,
+  .hero .hero-title {
+    animation-delay: 0.12s;
+  }
+  
+  .hero .subtitle-label {
+    animation-delay: 0.24s;
+  }
+  
+  .hero .text-paragraph,
+  .hero .description-paragraph,
+  .hero .personal-phrase {
+    animation-delay: 0.36s;
+  }
+  
+  .hero .hero-image,
+  .hero .hero-image--book,
+  .hero .hero-image--about {
+    animation-delay: 0.2s;
+  }
+  
+  /* Aparición al hacer scroll: agrega la clase "reveal" a las secciones
+     que quieras animar. El JavaScript agrega "visible" cuando entran
+     en pantalla. Sin JavaScript, el contenido se ve normal. */
+  .js-reveal .reveal,
+  .js-reveal .gallery-item {
+    opacity: 0;
+    transform: translateY(32px);
+    transition: opacity 0.8s ease, transform 0.8s ease;
+  }
+  
+  .js-reveal .reveal.visible,
+  .js-reveal .gallery-item.visible {
+    opacity: 1;
+    transform: translateY(0);
+  }
+  
+  /* Transición suave entre páginas del mismo sitio. */
+  @view-transition {
+    navigation: auto;
+  }
+  
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 0.35s;
+  }
+  
+  @media (prefers-reduced-motion: reduce) {
+    .hero .ubication-label,
+    .hero .hero-main-title,
+    .hero .hero-title,
+    .hero .subtitle-label,
+    .hero .text-paragraph,
+    .hero .description-paragraph,
+    .hero .hero-image,
+    .hero .hero-image--book,
+    .hero .hero-image--about,
+    .hero .personal-phrase,
+    .reveal,
+    .gallery-item {
+      animation: none;
+      transition: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+  
