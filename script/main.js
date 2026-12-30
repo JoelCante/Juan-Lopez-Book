@@ -145,8 +145,8 @@ const projects = [
     category: 'Moda',
     location: 'Madrid',
     date: '2026',
-    description: ['Una sesión de retrato pensada para capturar la esencia de cada persona con naturalidad, buena luz y un ambiente de confianza. Cada imagen busca ir más allá de la pose: mostrar carácter, emoción y esa parte auténtica que nos hace únicos. El resultado es una serie de fotografías honestas y cuidadas en cada detalle, ideales para contar quién eres sin necesidad de palabras.', 'Una sesión de retrato pensada para capturar la esencia de cada persona con naturalidad, buena luz y un ambiente de confianza. Cada imagen busca ir más allá de la pose: mostrar carácter, emoción y esa parte auténtica que nos hace únicos. El resultado es una serie de fotografías honestas y cuidadas en cada detalle, ideales para contar quién eres sin necesidad de palabras.'],
-    images: ['images/gallery/proyecto-1/img1.jpg', 'images/gallery/proyecto-1/img2.jpg', 'images/gallery/proyecto-1/img3.jpg','images/gallery/proyecto-1/img4.jpg']
+    description: ['Una sesión de retrato pensada para capturar la esencia de cada persona con naturalidad, buena luz y un ambiente de confianza. Cada imagen busca ir más allá de la pose: mostrar carácter, emoción y esa parte auténtica que nos hace únicos. El resultado es una serie de fotografías honestas y cuidadas en cada detalle, ideales para contar quién eres sin necesidad de palabras.', 'Cada sesión se adapta a tu estilo y a lo que quieres transmitir, cuidando la luz, el encuadre y los pequeños detalles que hacen única una imagen. El resultado es una serie de fotografías naturales y con personalidad, pensadas para guardar un recuerdo o mostrar tu mejor versión.'],
+    images: ['images/gallery/proyecto-1/img1.jpg', 'images/gallery/proyecto-1/img2.webp', 'images/gallery/proyecto-1/img3.webp','images/gallery/proyecto-1/img4.webp']
   },
   {
     title: 'Sesión 02',
@@ -154,7 +154,7 @@ const projects = [
     location: 'Ubicación',
     date: 'Fecha',
     description: ['Primer párrafo...', 'Segundo párrafo...'],
-    images: ['images/gallery/img2.jpg', 'images/gallery/img3.jpg', 'images/gallery/img4.jpg']
+    images: ['images/gallery/img2.webp', 'images/gallery/img3.webp', 'images/gallery/img4.webp']
   },
   {
     title: 'Sesión 03',
@@ -162,7 +162,7 @@ const projects = [
     location: 'Ubicación',
     date: 'Fecha',
     description: ['Primer párrafo...', 'Segundo párrafo...'],
-    images: ['images/gallery/img3.jpg', 'images/gallery/image.png', 'images/gallery/image.png']
+    images: ['images/gallery/img3.webp', 'images/gallery/image.webp', 'images/gallery/image.webp']
   },
   {
     title: 'Sesión 04',
@@ -170,7 +170,7 @@ const projects = [
     location: 'Ubicación',
     date: 'Fecha',
     description: ['Primer párrafo...', 'Segundo párrafo...'],
-    images: ['images/gallery/img4.jpg', 'images/gallery/image.png', 'images/gallery/image.png']
+    images: ['images/gallery/img4.webp', 'images/gallery/image.webp', 'images/gallery/image.webp']
   },
   {
     title: 'Sesión 05',
@@ -178,7 +178,7 @@ const projects = [
     location: 'Ubicación',
     date: 'Fecha',
     description: ['Primer párrafo...', 'Segundo párrafo...'],
-    images: ['images/gallery/img5.jpeg', 'images/gallery/image.png', 'images/gallery/image.png']
+    images: ['images/gallery/img5.webp', 'images/gallery/image.webp', 'images/gallery/image.webp']
   }
 ];
 
