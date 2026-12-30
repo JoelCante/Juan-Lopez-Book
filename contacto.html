@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#33343C">
+  <meta name="description" content="Juan López Fotografía. Fotografía de eventos, corporativa, moda y retrato en Madrid, España.">
+  <link rel="icon" type="image/png" href="images/logos/favicon.png">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@200..800&family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="responsive.css">
+  <script src="script/main.js" defer></script>
+    <title>Contacto | Juan López Fotografía</title>
+</head>
+<body class="pagina-contacto">
+<!-- Cabecera y menu flotante-->
+    <header class="site-header">
+        <div class="container header-content">
+          <a class="logo" href="index.html">
+            <img src="images/logos/logo-principal.png" alt="Juan López Fotografía">
+          </a>
+    
+          <nav class="main-nav" aria-label="Navegación principal">
+            <ul>
+              <li><a href="index.html">Inicio</a></li>
+              <li><a href="book.html">Book</a></li>
+              <li><a href="conoceme.html">Sobre mí</a></li>
+              <li><a class="active" href="contacto.html" aria-current="page">Contacto</a></li>
+            </ul>
+          </nav>
+           
+          <div class="menu-button">
+            <button type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+              <img src="images/site-images/menu-icono.svg" alt="">
+            </button>
+          </div>
+        </div>
+      </header>
+
+<!--Menú móvil-->
+      <nav class="mobile-menu" id="mobile-menu" aria-label="Navegación móvil">
+        <ul>
+          <li><a href="index.html">Inicio</a></li>
+          <li><a href="book.html">Book</a></li>
+          <li><a href="conoceme.html">Sobre mí</a></li>
+          <li><a class="active" href="contacto.html" aria-current="page">Contacto</a></li>
+        </ul>
+    
+        <div class="menu-close">
+          <button type="button" aria-label="Cerrar menú">
+            <img src="images/site-images/close-icon.svg" alt="">
+          </button>
+        </div>
+      </nav>
+ 
+<!--Hero principal-->      
+<main>
+    <section class="hero hero--contact">
+        <div class="container hero-layout">
+           <div class="hero-text-container text-container">
+            <div class="title-container">
+                <p class="ubication-label">Madrid, España</p>
+                <h1 class="hero-title">
+                    cuéntame tu idea
+                </h1>
+                <p class="subtitle-label">Hablemos</p>
+            </div>
+            <p class="text-paragraph description-paragraph">¿Tienes un evento o una sesión en mente? Cuéntame tu idea y la hacemos realidad. Trabajo en Madrid en eventos, corporativa, moda y retrato.</p>
+            
+            <ul class="contact-info">
+                <li>
+                  <span>Correo</span>
+                  <a href="mailto:juanlopezfoto@correo.com">juanlopezfoto@correo.com</a>
+                </li>
+                <li>
+                  <span>Instagram</span>
+                  <a href="https://www.instagram.com/juan_lopez_fotografia">@juan_lopez_fotografia</a>
+                </li>
+                <li>
+                  <span>Teléfono</span>
+                  <a href="tel:+34679805847">+34 67 980 5847</a>
+                </li>
+              </ul>
+         </div>
+
+         <div class="form-container">
+                <h2 class="form-title">Envíame un mensaje</h2>
+                <form class="contact-form" id="whatsapp-form">
+                  <input type="text" id="nombre" name="nombre" placeholder="Nombre" aria-label="Nombre" required>
+                  <input type="email" id="correo" name="correo" placeholder="Correo" aria-label="Correo" required>
+                  <select id="tipo" name="tipo" aria-label="Servicio">
+                    <option>Servicio</option>
+                    <option>Eventos</option>
+                    <option>Corporativa</option>
+                    <option>Moda</option>
+                    <option>Retrato</option>
+                    <option>otro</option>
+                  </select>
+                  <textarea id="mensaje" name="mensaje" rows="5" placeholder="Su mensaje" aria-label="Su mensaje" required></textarea>
+                  <button class="button-blue form-button" type="submit">Enviar por WhatsApp</button>
+                </form>
+         </div>
+         
+       </div>
+       
+
+
+        <div class="background-hero backdrop-contact"></div>    
+      </section>
+
+
+      <section class="contact-section"> </section>
+
+    </main>
+  
+    
+  
+
+      <footer>
+        <div class="container site-footer">
+          <p>Madrid, España</p>
+          <p>©2026 Juan López Fotografía</p>
+          <ul class="social-links">
+            <li><a href="https://www.instagram.com/juan_lopez_fotografia">Instagram</a></li>
+            <li aria-hidden="true">|</li>
+            <li><a href="#">Facebook</a></li>
+          </ul>
+        </div>
+      </footer>
+
+</body>
+</html>

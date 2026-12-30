@@ -1,173 +1,4 @@
-@media (min-width: 40.0625em) and (max-width: 56.25em) and (orientation: portrait) {
-  .container {
-    width: 90vw;
-    max-width: none;
-  }
-
-  .site-header {
-    position: fixed;
-    top: 0;
-    left: 0;
-    right: 0;
-    margin-top: 0;
-    padding-top: 4vw;
-  }
-
-  .active-site-header {
-    padding-top: 2vw;
-    padding-bottom: 2vw;
-  }
-
-  .logo {
-    width: 11vw;
-  }
-
-  .main-nav li {
-    margin: 0 1.6vw;
-    padding: 0 0.5vw;
-    font-size: 1.7vw;
-  }
-
-  .hero {
-    height: 100svh;
-  }
-
-  .background-hero {
-    width: 100%;
-    height: 100%;
-  }
-
-  .hero-layout {
-    height: 100%;
-    align-items: flex-start;
-  }
-
-  .hero-text-container {
-    width: 72vw;
-    margin-top: 18svh;
-  }
-
-  .ubication-label {
-    font-size: 1.8vw;
-  }
-
-  .hero-main-title {
-    font-size: 17vw;
-    line-height: 1.08;
-  }
-
-  /* Book en tablet vertical, como en móvil: Metrópolis tenue de fondo,
-     título grande y párrafo debajo, sin el edificio sólido a la derecha. */
-  .hero--compact {
-    height: 94svh;
-  }
-
-  .hero--compact .hero-text-container {
-    width: 82vw;
-    margin-top: 21svh;
-  }
-
-  .hero--compact .ubication-label {
-    font-size: 2.2vw;
-  }
-
-  .hero-title {
-    font-size: 17vw;
-    line-height: 1.08;
-  }
-
-  .hero--compact .subtitle-label {
-    font-size: 4vw;
-    text-align: right;
-    padding-right: 8%;
-  }
-
-  .hero--compact .description-paragraph {
-    width: 76vw;
-    margin-top: 27vw;
-    font-size: 2.3vw;
-    text-align: left;
-  }
-
-  .hero-image--book {
-    display: none;
-  }
-
-  .hero--compact::before {
-    content: "";
-    position: absolute;
-    inset: 0;
-    z-index: 1;
-    pointer-events: none;
-    background-image: url("images/site-images/metropolis.png");
-    background-size: 92vw auto;
-    background-position: center 20%;
-    background-repeat: no-repeat;
-    opacity: 0.22;
-    -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-    mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
-  }
-
-  .subtitle-label {
-    font-size: 3.4vw;
-  }
-
-  /* Foto completa 928 x 703: ancho anterior x 928/757 para
-     conservar el alto y el lugar de Juan; el extra sale por la derecha. */
-  .hero-image {
-    width: 107.9vw;
-    left: 14vw;
-    right: auto;
-    top: 45%;
-  }
-
-  .text-paragraph {
-    width: 62vw;
-    margin-top: 40vw;
-    font-size: 2.1vw;
-    line-height: 1.5;
-  }
-
-  .hero::after {
-    height: 35svh;
-  }
-
-  .text-categories {
-    margin: 8vw 0;
-  }
-
-  .categories {
-    width: 90%;
-    font-size: 6.2vw;
-  }
-
-  .section-menu {
-    padding: 12vw 0;
-  }
-
-  .section-title {
-    font-size: 11vw;
-  }
-
-  .section-menu-item img {
-    width: 2.2vw;
-    margin-left: 1.4vw;
-  }
-
-  .site-footer {
-    min-height: 16vw;
-    padding: 0 5vw;
-    font-size: 1.8vw;
-    gap: 3vw;
-    flex-wrap: wrap;
-  }
-
-  .social-links li {
-    padding: 0.7vw;
-  }
-}
-
-/* Smartphone */
+/* Móvil vertical: hasta 480px */
 @media (max-width: 30em) {
   .container {
     width: 90vw;
@@ -343,7 +174,7 @@
     inset: 0;
     z-index: 1;
     pointer-events: none;
-    background-image: url("images/site-images/metropolis.png");
+    background-image: url("images/site-images/metropolis.webp");
     background-size: 90vw auto;
     background-position: center 18%;
     background-repeat: no-repeat;
@@ -352,7 +183,6 @@
     -webkit-mask-image: linear-gradient(to bottom, black 60%, transparent 100%);
   }
 
-  /* Sobre mí en móvil: título, imagen y frase, en ese orden. */
   .hero:has(.hero-image--about) .hero-layout {
     flex-direction: column;
     align-items: center;
@@ -383,8 +213,6 @@
     z-index: 1;
   }
 
-  /* El fondo del hero cubre todo el hero y se difumina hacia
-   el color del body, sin línea de división. */
 .hero:has(.hero-image--about) .background-hero {
   height: 100%;
   -webkit-mask-image: linear-gradient(to bottom, black 72%, transparent 100%);
@@ -404,7 +232,6 @@
     z-index: 3;
   }
 
-  /* Galería móvil: 2 columnas proporcionales */
   .gallery {
     grid-template-columns: 1fr;
     gap: 5.1vw;
@@ -440,12 +267,140 @@
     margin-top: 15vw;
     
   }
+
+  .text-about{
+    flex-direction: column;
+    margin-top: 2rem;
+  }
+
+  .about-paragraph{
+    width: 100%;
+  }
+  
+  .about-paragraph p{
+    text-align:center;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+    margin: 2rem 0;
+    line-height: 1.45;
+  }
+  
+  .logo-about{
+    width: 65%;
+    height: auto;
+    margin:3rem 0;
+  }
+
+  .pic-about{
+    width: 100%;
+  }
+
+  .reverse{
+      flex-direction: column-reverse;
+  }
+
+  .marquee {
+    margin: 4rem 0;
+  }
+
+  .marquee li {
+    font-size: 35px;
+  }
+
+  .star-img{
+    width: 24px;
+    height: 24px;
+  }
+
+  .button-container{
+    margin-top: 4rem;
+    justify-content: center;
+  }
+  
+  .button-blue{
+    padding: 0.8rem 6rem;
+  }
+
+.hero--contact {
+  height: auto;
+  min-height: 100svh;
+  padding-bottom: 16vw;
 }
 
+.hero--contact .background-hero {
+  height: 100%;
+}
 
-/* Modal en tablet vertical y móvil.
-   El móvil horizontal corto usa la composición de escritorio. */
-@media (max-width: 56.25em) and (orientation: portrait) {
+.hero--contact .hero-layout {
+  flex-direction: column;
+  align-items: stretch;
+}
+
+.hero--contact .hero-text-container {
+  width: 100%;
+  margin-top: 34vw;
+}
+
+.hero--contact .hero-title {
+  font-size: 14.5vw;
+}
+
+.hero--contact .description-paragraph {
+  margin: 15vw 0;
+  text-align: center;
+}
+
+.contact-info {
+  width: 100%;
+  margin-top: 8vw;
+}
+
+.contact-info li {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 4vw;
+  padding: 6vw 0;
+}
+
+.contact-info span {
+  font-size: 3.6vw;
+}
+
+.contact-info a {
+  font-size: 3.2vw;
+  word-break: break-all;
+}
+
+.form-container {
+  width: 100%;
+  margin: 12vw 0 0;
+}
+
+.form-title {
+  font-size: 5vw;
+  margin-bottom: 6vw;
+}
+
+.contact-form {
+  gap: 4vw;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  font-size: 4vw;
+  padding: 3.5vw 4vw;
+}
+
+.contact-form textarea {
+  height: 32vw;
+}
+}
+
+/* Modal móvil vertical: hasta 480px */
+@media (max-width: 30em) and (orientation: portrait) {
   .modal {
     grid-template-columns: 1fr;
     gap: 6vw;
@@ -500,38 +455,601 @@
 
 }
 
+/* Tablet vertical: 640px a 1024px */
+@media (min-width: 30.0625em) and (max-width: 64em) and (orientation: portrait) {
 
-/* Tablet vertical corta, como iPad mini 768 x 1024.
-   La Samsung vertical es más alta y conserva el bloque anterior. */
-@media (min-width: 40.0625em) and (max-width: 56.25em) and (orientation: portrait) and (min-aspect-ratio: 7/10) {
-  .hero-text-container {
-    margin-top: 13svh;
+  .container {
+    width: min(88vw, 55rem);
+    max-width: none;
+  }
+
+  .site-header {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    margin-top: 0;
+    padding-top: 3vw;
+  }
+
+  .active-site-header {
+    padding-top: 1.6vw;
+    padding-bottom: 1.6vw;
+  }
+
+  .logo {
+    width: min(10vw, 6rem);
+  }
+
+  .main-nav {
+    display: flex;
+  }
+
+  .menu-button {
+    display: none;
+  }
+
+  .main-nav li {
+    margin: 0 1.4vw;
+    padding: 0 0.4vw;
+    font-size: clamp(0.8rem, 1.7vw, 1rem);
+  }
+
+  .hero {
+    width: 100%;
+    height: auto;
+    min-height: 92svh;
+  }
+
+  .hero--compact {
+    min-height: 72svh;
+  }
+
+  .background-hero {
+    width: 100%;
+    height: 100%;
+  }
+
+  .hero-layout {
+    height: auto;
+    min-height: 92svh;
+    align-items: flex-start;
+  }
+
+  .hero--compact .hero-layout {
+    min-height: 72svh;
+  }
+
+  .hero-text-container,
+  .hero--compact .hero-text-container {
+    width: 74vw;
+    margin-top: 14svh;
+  }
+
+  .ubication-label,
+  .hero--compact .ubication-label {
+    font-size: clamp(0.85rem, 1.9vw, 1.1rem);
   }
 
   .hero-main-title {
-    font-size: 15vw;
-  }
-
-  .hero--compact .hero-text-container {
-    margin-top: 17svh;
+    font-size: min(15.5vw, 9.5rem);
+    line-height: 1.08;
   }
 
   .hero-title {
-    font-size: 15.5vw;
+    font-size: min(12.5vw, 7.5rem);
+    line-height: 1.08;
   }
 
-  .hero--compact .description-paragraph {
-    margin-top: 21vw;
+  .subtitle-label,
+  .hero--compact .subtitle-label {
+    font-size: clamp(1.1rem, 3.2vw, 1.8rem);
+    text-align: right;
+    padding-right: 6%;
   }
+
+  .hero::after {
+    height: 30svh;
+  }
+
 
   .hero-image {
-    width: 100.5vw;
-    left: 20vw;
+    width: 96vw;
+    left: 22vw;
     right: auto;
-    top: 42%;
+    top: 45%;
+  }
+
+  .hero-main-title + .subtitle-label {
+    width: 62vw;
   }
 
   .text-paragraph {
-    margin-top: 34vw;
+    position: relative;
+    z-index: 3;
+    width: 58vw;
+    padding-top: 0vh;
+    color: var(--color-silver);
+    font-size: clamp(0.95rem, 2.05vw, 1.15rem);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .hero-paragraph{
+    padding-top: 25vh;
+  }
+
+  .text-categories {
+    margin: 10vw 0;
+  }
+
+  .categories {
+    width: 92%;
+    font-size: min(5.4vw, 3.25rem);
+  }
+
+  .section-menu {
+    padding: 10vw 0;
+  }
+
+  .section-title {
+    font-size: min(9.5vw, 5.75rem);
+  }
+
+  .section-menu-item img {
+    width: 2vw;
+    margin-left: 1.2vw;
+  }
+
+  .hero--compact .description-paragraph {
+    width: 68vw;
+    margin-top: 1svh;
+    font-size: clamp(0.95rem, 2.15vw, 1.2rem);
+    line-height: 1.55;
+    text-align: left;
+  }
+
+  .hero-image--book {
+    display: none;
+  }
+
+  .gallery {
+    grid-template-columns: 1fr;
+    grid-template-rows: none;
+    gap: 4vw;
+    padding: 2vw 0 10vw;
+  }
+
+  .gallery-item,
+  .gallery-item--featured {
+    grid-column: auto;
+    grid-row: auto;
+    aspect-ratio: 3 / 4;
+  }
+
+  .gallery-session,
+  .gallery-category {
+    bottom: 1.6vw;
+    font-size: clamp(0.8rem, 1.7vw, 1rem);
+  }
+
+  .gallery-session {
+    left: 1.6vw;
+  }
+
+  .gallery-category {
+    right: 1.6vw;
+  }
+
+  .modal,
+  .modal.container {
+    width: min(74vw, 42rem);
+    margin-inline: auto;
+    grid-template-columns: 1fr;
+    gap: 4vw;
+    align-content: start;
+    min-height: auto;
+    padding-top: 10svh;
+    padding-bottom: 8svh;
+  }
+
+  .slider-viewport {
+    aspect-ratio: 4 / 5;
+  }
+
+  .project-card {
+    max-height: none;
+    overflow: visible;
+    padding-bottom: 0;
+    mask-image: none;
+    -webkit-mask-image: none;
+  }
+
+  .project-title h2 {
+    font-size: min(5.5vw, 3.25rem);
+    margin-bottom: 2vw;
+  }
+
+  .hero-categories {
+    font-size: clamp(0.85rem, 1.9vw, 1.05rem);
+  }
+
+  .project-description {
+    gap: 3vw;
+    margin: 4vw 0;
+    font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+    line-height: 1.55;
+  }
+
+  .navigation-bar {
+    padding: 1.6vw 3vw;
+  }
+
+  .left-nav,
+  .right-nav {
+    width: 7vw;
+    height: 7vw;
+    max-width: 3.5rem;
+    max-height: 3.5rem;
+    font-size: clamp(1.6rem, 4.5vw, 2.5rem);
+  }
+
+  .pagination {
+    font-size: clamp(0.95rem, 2.1vw, 1.15rem);
+  }
+
+  .modal-close {
+    top: 3.5vw;
+    right: 5vw;
+    width: min(4vw, 2.5rem);
+  }
+
+  .hero:has(.hero-image--about) .hero-layout {
+    flex-direction: column;
+    align-items: center;
+    min-height: auto;
+    padding-bottom: 8vw;
+  }
+
+  .hero:has(.hero-image--about) .hero-text-container {
+    display: contents;
+  }
+
+  .hero:has(.hero-image--about) .title-container {
+    order: 1;
+    width: 76vw;
+    margin-top: 14svh;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero-image--about {
+    order: 2;
+    position: relative;
+    width: 70vw;
+    top: auto;
+    left: auto;
+    right: auto;
+    margin: 5vw auto 0;
+    opacity: 1;
+  }
+
+  .hero:has(.hero-image--about) .border-bottom {
+    order: 3;
+    width: 70vw;
+    position: relative;
+    z-index: 3;
+  }
+
+  .personal-phrase {
+    width: 100%;
+    font-size: clamp(1.25rem, 3.2vw, 1.9rem);
+    line-height: 1.45;
+    margin-top: 5vw;
+    padding-bottom: 2vw;
+    text-align: center;
+  }
+
+  .text-about {
+    flex-direction: column;
+    align-items: center;
+    gap: 6vw;
+    margin-top: 8vw;
+  }
+
+  .about-paragraph {
+    width: 85%;
+  }
+
+  .about-paragraph p {
+    font-size: clamp(0.95rem, 2vw, 1.15rem);
+    line-height: 1.6;
+    margin: 2.5vw 0;
+    text-align: justify;
+    text-justify: inter-word;
+    hyphens: auto;
+    -webkit-hyphens: auto;
+  }
+
+  .logo-about {
+    width: 36%;
+    margin: 0;
+  }
+
+  .pic-about {
+    width: 36%;
+  }
+
+  .reverse {
+    flex-direction: column-reverse;
+  }
+
+  .marquee {
+    margin: 8vw 0;
+  }
+
+  .marquee li {
+    font-size: clamp(1.4rem, 3.4vw, 2rem);
+    margin: 0 3vw;
+  }
+
+  .star-img {
+    width: clamp(1.25rem, 3vw, 1.75rem);
+    height: clamp(1.25rem, 3vw, 1.75rem);
+  }
+
+  .button-container {
+    margin-top: 4vw;
+    justify-content: center;
+  }
+
+  .button-blue {
+    padding: 1.8vw 5vw;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+  }
+
+  .hero--contact {
+    height: auto;
+    min-height: 100svh;
+    padding-bottom: 10vw;
+  }
+
+  .hero--contact .background-hero {
+    height: 100%;
+  }
+
+  .hero--contact .hero-layout {
+    flex-direction: column;
+    align-items: stretch;
+    min-height: auto;
+  }
+
+  .hero--contact .hero-text-container {
+    order: 1;
+    width: 100%;
+    margin-top: 14svh;
+  }
+
+  .hero--contact .hero-title {
+    font-size: min(12vw, 7.25rem);
+  }
+
+  .hero--contact .description-paragraph {
+    width: 72vw;
+    margin-top: 6svh;
+    text-align: left;
+  }
+
+  .contact-info {
+    width: 100%;
+    margin-top: 6svh;
+  }
+
+  .contact-info li {
+    flex-direction: row;
+    align-items: center;
+    gap: 4vw;
+    padding: 2vw 0;
+  }
+
+  .contact-info span {
+    font-size: clamp(0.9rem, 2vw, 1.1rem);
+  }
+
+  .contact-info a {
+    font-size: clamp(0.85rem, 1.9vw, 1.05rem);
+    word-break: break-all;
+  }
+
+  .form-container {
+    order: 2;
+    width: 100%;
+    margin: 7svh auto 0;
+
+  }
+
+
+  .form-title {
+    font-size: clamp(1.1rem, 2.6vw, 1.5rem);
+    margin-bottom: 3.5vw;
+  }
+
+  .contact-form {
+    gap: 2.2vw;
+  }
+
+  .contact-form input,
+  .contact-form select,
+  .contact-form textarea {
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+    padding: 1.9vw 2.2vw;
+    border-radius: 0.7vw;
+  }
+
+  .contact-form textarea {
+    height: 17vw;
+    max-height: 11rem;
+    resize: none;
+  }
+
+  .form-button {
+    width: 100%;
+    padding: 2vw;
+    font-size: clamp(0.95rem, 2vw, 1.1rem);
+  }
+
+  .site-footer {
+    flex-direction: row;
+    min-height: 12vw;
+    padding: 0 5vw;
+    font-size: clamp(0.85rem, 1.7vw, 1rem);
+    gap: 3vw;
+    flex-wrap: wrap;
+  }
+
+  .social-links {
+    margin: 0;
+  }
+
+  .social-links li {
+    padding: 0.7vw;
+  }
+}
+
+/* Tablet vertical corta: 640px a 1024px, proporción desde 7/10 */
+@media (min-width: 30.0625em) and (max-width: 64em) and (orientation: portrait) and (min-aspect-ratio: 7/10) {
+  .hero-text-container,
+  .hero--compact .hero-text-container {
+    margin-top: 12svh;
+  }
+
+  .text-paragraph {
+    margin-top: 15svh;
+  }
+
+  .hero--compact .description-paragraph {
+    margin-top: 12svh;
+  }
+
+  .hero--contact .description-paragraph {
+    margin-top: 5svh;
+  }
+
+  .personal-phrase {
+    margin-top: 8svh;
+  }
+
+  .modal,
+  .modal.container {
+    width: min(68vw, 40rem);
+    padding-top: 8svh;
+  }
+}
+
+/* Contacto móvil vertical: hasta 480px */
+@media (orientation: portrait) and (max-width: 30em) {
+  .hero--contact {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding: 24vw 0 12vw;
+  }
+
+  .hero--contact .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .hero--contact .hero-text-container {
+    display: contents;
+  }
+
+  .hero--contact .title-container {
+    order: 1;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero--contact .hero-title {
+    font-size: 14.5vw;
+  }
+
+  .hero--contact .description-paragraph {
+    order: 2;
+    width: 100%;
+    margin-top: 6vw;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero--contact .form-container {
+    order: 3;
+    width: 100%;
+    margin: 8vw 0 0;
+  }
+
+  .hero--contact .contact-info {
+    order: 4;
+    width: 100%;
+    margin-top: 10vw;
+    position: relative;
+    z-index: 3;
+  }
+}
+
+/* Contacto tablet vertical: 481px a 1024px */
+@media (orientation: portrait) and (min-width: 30.0625em) and (max-width: 64em) {
+  .hero--contact {
+    height: auto;
+    min-height: auto;
+    overflow: visible;
+    padding: 12svh 0 10vw;
+  }
+
+  .hero--contact .hero-layout {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .hero--contact .hero-text-container {
+    display: contents;
+  }
+
+  .hero--contact .title-container {
+    order: 1;
+    width: 100%;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero--contact .hero-title {
+    font-size: min(12vw, 7.25rem);
+  }
+
+  .hero--contact .description-paragraph {
+    order: 2;
+    width: 72vw;
+    margin-top: 4vw;
+    position: relative;
+    z-index: 3;
+  }
+
+  .hero--contact .form-container {
+    order: 3;
+    width: 90%;
+    margin: 6vw auto 0;
+  }
+
+  .hero--contact .contact-info {
+    order: 4;
+    width: 90%;
+    margin: 6vw auto 0;
+    position: relative;
+    z-index: 3;
   }
 }

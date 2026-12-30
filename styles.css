@@ -1,12 +1,21 @@
 :root {
-  --color-background: #1F1F1F;
-  --color-silver: #C7CCD6;
-  --color-text-gray: #A7AFBC;
-  --color-text-clear: #F4F6F8;
-  --color-blue: #0077FF;
-  --color-blue-low: #4886CD;
+  --color-background: #1f1f1f;
+  --color-silver: #c7ccd6;
+  --color-text-gray: #a7afbc;
+  --color-text-clear: #f4f6f8;
+  --color-blue: #0077ff;
+  --color-blue-low: #4886cd;
   --font-body: "Manrope", sans-serif;
   --font-display: "Playfair Display", serif;
+  --color-dominante: var(--color-blue);
+}
+
+body.pagina-book {
+  --color-dominante: #1b8a7d;
+}
+
+body.pagina-sobre-mi {
+  --color-dominante: #9aa3b2;
 }
 
 * {
@@ -37,6 +46,15 @@ a {
 
 ul {
   list-style: none;
+}
+
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible {
+  outline: 2px solid var(--color-dominante);
+  outline-offset: 3px;
 }
 
 .container {
@@ -141,20 +159,21 @@ ul {
   z-index: 0;
 }
 
-.backdrop-index{
-  background-image: url(images/site-images/hero-background.png);
+.backdrop-index {
+  background-image: url(images/site-images/hero-background.webp);
 }
 
-.backdrop-book{
-  background-image: url(images/site-images/hero-book-background.png);
+.backdrop-book {
+  background-image: url(images/site-images/hero-book-background.webp);
 }
 
-.backdrop-about{
-  background-image: url(images/site-images/hero-sobremi-background.png);
+.backdrop-about {
+  background-image: url(images/site-images/hero-sobremi-background.webp);
 }
 
-
-
+.backdrop-contact {
+  background-image: url(images/site-images/hero-contacto-backdrop.webp);
+}
 
 .hero-layout {
   display: flex;
@@ -260,7 +279,7 @@ ul {
     to bottom,
     rgba(31, 31, 31, 0) 0%,
     rgba(31, 31, 31, 0.72) 55%,
-    #1F1F1F 100%
+    #1f1f1f 100%
   );
   pointer-events: none;
   z-index: 2;
@@ -375,13 +394,13 @@ ul {
   }
 }
 
-.text-categories{
+.text-categories {
   width: 100%;
   height: auto;
   margin: 3.125rem 0;
-}  
+}
 
-.categories{
+.categories {
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 3rem;
@@ -389,17 +408,15 @@ ul {
   letter-spacing: 0.1em;
   width: 65%;
   text-transform: uppercase;
- 
 }
 
-.border-bottom{
+.border-bottom {
   border-bottom: 0.0625rem solid var(--color-text-gray);
 }
 
-.text-blue{
+.text-blue {
   color: var(--color-blue);
 }
-
 
 /* Menú de secciones de Inicio */
 .section-menu {
@@ -429,15 +446,15 @@ ul {
 }
 
 .section-title--book {
-  background-image: url("images/site-images/mar.jpg");
+  background-image: url("images/site-images/mar.webp");
 }
 
 .section-title--about {
-  background-image: url("images/site-images/mar.jpg");
+  background-image: url("images/site-images/mar.webp");
 }
 
 .section-title--contact {
-  background-image: url("images/site-images/mar.jpg");
+  background-image: url("images/site-images/mar.webp");
 }
 
 .section-menu-item:hover .section-title {
@@ -481,44 +498,44 @@ ul {
 
 /* Secciones y footer proporcionales en pantallas grandes */
 @media (orientation: landscape), (min-width: 75em) {
-.text-categories {
-  margin: calc(50 * var(--u)) 0;
-}
+  .text-categories {
+    margin: calc(50 * var(--u)) 0;
+  }
 
-.categories {
-  font-size: calc(48 * var(--u));
-}
+  .categories {
+    font-size: calc(48 * var(--u));
+  }
 
-.personal-phrase{
-  font-size: calc(32 * var(--u));
-}
+  .personal-phrase {
+    font-size: calc(32 * var(--u));
+  }
 
-.border-bottom {
-  border-bottom-width: calc(1 * var(--u));
-}
+  .border-bottom {
+    border-bottom-width: calc(1 * var(--u));
+  }
 
-.section-menu {
-  padding: calc(100 * var(--u)) 0;
-}
+  .section-menu {
+    padding: calc(100 * var(--u)) 0;
+  }
 
-.section-title {
-  font-size: calc(96 * var(--u));
-}
+  .section-title {
+    font-size: calc(96 * var(--u));
+  }
 
-.section-menu-item img {
-  width: calc(16 * var(--u));
-  margin-left: calc(10 * var(--u));
-}
+  .section-menu-item img {
+    width: calc(16 * var(--u));
+    margin-left: calc(10 * var(--u));
+  }
 
-.site-footer {
-  min-height: calc(120 * var(--u));
-  padding: 0 calc(40 * var(--u));
-  font-size: calc(14 * var(--u));
-}
+  .site-footer {
+    min-height: calc(120 * var(--u));
+    padding: 0 calc(40 * var(--u));
+    font-size: calc(14 * var(--u));
+  }
 
-.social-links li {
-  padding: calc(5 * var(--u));
-}
+  .social-links li {
+    padding: calc(5 * var(--u));
+  }
 }
 
 /* Galería del Book */
@@ -584,9 +601,9 @@ body.modal-open {
   overflow: hidden;
 }
 
-.modal-section{
+.modal-section {
   display: none;
-  position: fixed; 
+  position: fixed;
   inset: 0;
   z-index: 2000;
   overflow-y: auto;
@@ -595,13 +612,13 @@ body.modal-open {
   color: var(--color-text-clear);
 }
 
-.modal{
+.modal {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 4.2vw;
   align-items: center;
   min-height: 100vh;
-  padding:auto;
+  padding: auto;
 }
 
 .slide-gallery {
@@ -612,7 +629,7 @@ body.modal-open {
   overflow: hidden;
   aspect-ratio: 3 / 4;
   border-radius: 5px;
-  background-position:bottom;
+  background-position: bottom;
 }
 
 .slider-track {
@@ -667,7 +684,6 @@ body.modal-open {
   border-radius: 50%;
 }
 
-
 .left-nav::after,
 .right-nav::after {
   content: "";
@@ -687,7 +703,7 @@ body.modal-open {
   opacity: 1;
 }
 
-.project-card{
+.project-card {
   width: 100%;
   max-height: 80vh;
   overflow-y: auto;
@@ -717,17 +733,13 @@ body.modal-open {
   letter-spacing: 0.15em;
 }
 
-
 .project-description::-webkit-scrollbar {
   display: none;
 }
 
-
-
 .pagination {
   font-size: 1.1vw;
 }
-
 
 .modal-close {
   position: fixed;
@@ -754,7 +766,7 @@ body.modal-open {
   letter-spacing: 0.1em;
 }
 
-.personal-phrase{
+.personal-phrase {
   font-family: var(--font-body);
   font-weight: 300;
   font-size: 2rem;
@@ -766,19 +778,370 @@ body.modal-open {
   width: 150%;
 }
 
+.text-about {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: 5rem;
+}
+
+.about-paragraph {
+  width: 50%;
+}
+
+.about-paragraph p {
+  font-family: var(--font-body);
+  font-weight: 300;
+  color: var(--color-silver);
+  letter-spacing: 0.1em;
+  margin: 2rem 0;
+}
+
+.logo-about {
+  width: 35%;
+  height: auto;
+  position: relative;
+}
+
+.pic-about {
+  width: 35%;
+  height: auto;
+}
+
+.pic-about img {
+  border-radius: 5px;
+  object-fit: cover;
+  transition: transform 0.4s ease;
+}
+
+.pic-about:hover img {
+  transform: scale(1.05);
+  filter: brightness(50%);
+}
+
+.marquee {
+  width: 100%;
+  margin: 6rem 0;
+  overflow: hidden;
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: marquee 20s linear infinite;
+}
+
+.marquee:hover .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee ul {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.marquee li {
+  font-size: 30px;
+  font-weight: 300;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  margin: 0rem 2rem;
+  white-space: nowrap;
+}
+
+.star-img {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+}
+
+.sparkles {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+
+.sparkle {
+  fill: #fff;
+  opacity: 0;
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: flash 3s ease-in-out infinite;
+  animation-delay: var(--d);
+  filter: drop-shadow(0 0 6px #2f7bff);
+}
+
+@keyframes flash {
+  0%,
+  100% {
+    opacity: 0;
+    transform: scale(0.3) rotate(0deg);
+  }
+  10% {
+    opacity: 1;
+    transform: scale(1) rotate(45deg);
+  }
+  20% {
+    opacity: 0;
+    transform: scale(0.3) rotate(90deg);
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.button-container {
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  justify-content: flex-end;
+}
+
+.button-blue {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-weight: 300;
+  color: var(--color-text-clear);
+  background-color: var(--color-blue);
+  padding: 0.8rem 4rem;
+  border-radius: 5px;
+}
+
+.button-blue:hover {
+  color: var(--color-silver);
+  background-color: var(--color-blue-low);
+}
+
+.form-container {
+  position: relative;
+  z-index: 3;
+  flex: 1;
+  margin-left: calc(96 * var(--u, 1px));
+  margin-top: calc(160 * var(--u, 1px));
+}
+
+.contact-form {
+  display: flex;
+  flex-direction: column;
+  gap: calc(19.2 * var(--u, 1px));
+}
+
+.form-group {
+  display: flex;
+  flex-direction: column;
+  gap: calc(6.4 * var(--u, 1px));
+}
+
+.contact-form label {
+  font-weight: 300;
+  letter-spacing: 0.05em;
+}
+
+.contact-form input,
+.contact-form select,
+.contact-form textarea {
+  background: transparent;
+  border: 1px solid var(--color-blue);
+  border-radius: calc(5 * var(--u, 1px));
+  color: var(--color-text-clear);
+  padding: calc(9.6 * var(--u, 1px)) calc(16 * var(--u, 1px));
+  font: inherit;
+  font-weight: 300;
+}
+
+.contact-form input:focus,
+.contact-form select:focus,
+.contact-form textarea:focus {
+  outline: none;
+  border-color: var(--color-blue-low);
+  background-color: #c7ccd611;
+}
+
+.contact-form select option {
+  color: #111;
+}
+
+.contact-info {
+  list-style: none;
+  margin-top: calc(48 * var(--u, 1px));
+  width: 130%;
+}
+
+.contact-info li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: calc(32 * var(--u, 1px));
+  padding: calc(14.4 * var(--u, 1px)) 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.25);
+}
+
+.contact-info span {
+  text-transform: uppercase;
+  letter-spacing: 0.15em;
+  font-weight: 900;
+}
+
+.contact-info a {
+  color: var(--color-text-clear);
+  text-decoration: none;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  font-size: calc(13.6 * var(--u, 1px));
+  text-align: right;
+}
+
+.contact-info li:hover a {
+  color: var(--color-blue);
+}
+
+.form-title {
+  text-transform: uppercase;
+  letter-spacing: 0.18em;
+  font-weight: 500;
+  margin-bottom: calc(32 * var(--u, 1px));
+}
+
+.form-button {
+  width: 100%;
+  border: none;
+  padding: calc(12.8 * var(--u, 1px)) calc(28.8 * var(--u, 1px));
+}
+
+.hero--contact .hero-text-container {
+  margin-top: calc(150 * var(--u));
+}
+
+.hero--contact {
+  height: auto;
+  min-height: min(100svh, 62.5vw);
+  padding-bottom: calc(60 * var(--u));
+  --u: min(0.0875vw, 0.14vh);
+}
+
+@media (orientation: landscape), (min-width: 75em) {
+  .hero--contact .hero-layout {
+    display: grid;
+    grid-template-columns: minmax(0, calc(529 * var(--u))) minmax(0, 1fr);
+    gap: calc(40 * var(--u));
+    align-items: start;
+  }
+}
+
+.hero--contact .hero-text-container {
+  width: 100%;
+  min-width: 0;
+}
+
+.hero--contact .contact-info {
+  width: 100%;
+}
+
+.hero--contact .form-container {
+  width: 100%;
+  min-width: 0;
+  margin-left: 0;
+  margin-top: calc(180 * var(--u));
+  align-self: start;
+  display: flex;
+  flex-direction: column;
+}
+
+.hero--contact .contact-form {
+  flex: none;
+}
+
+.hero--contact .contact-form textarea {
+  flex: none;
+  height: calc(150 * var(--u));
+}
+
 /* Animaciones suaves: entrada del hero, aparición al hacer scroll
    y transición entre páginas. Sin abusar. */
-   @keyframes hero-entrada {
-    from {
-      opacity: 0;
-      transform: translateY(24px);
-    }
-    to {
-      opacity: var(--opacidad-final, 1);
-      transform: translateY(0);
-    }
+@keyframes hero-entrada {
+  from {
+    opacity: 0;
+    transform: translateY(24px);
   }
-  
+  to {
+    opacity: var(--opacidad-final, 1);
+    transform: translateY(0);
+  }
+}
+
+.hero .ubication-label,
+.hero .hero-main-title,
+.hero .hero-title,
+.hero .subtitle-label,
+.hero .text-paragraph,
+.hero .description-paragraph,
+.hero .hero-image,
+.hero .hero-image--book,
+.hero .hero-image--about,
+.hero .personal-phrase {
+  animation: hero-entrada 0.9s ease both;
+}
+
+.hero .hero-main-title,
+.hero .hero-title {
+  animation-delay: 0.12s;
+}
+
+.hero .subtitle-label {
+  animation-delay: 0.24s;
+}
+
+.hero .text-paragraph,
+.hero .description-paragraph,
+.hero .personal-phrase {
+  animation-delay: 0.36s;
+}
+
+.hero .hero-image,
+.hero .hero-image--book,
+.hero .hero-image--about {
+  animation-delay: 0.2s;
+}
+
+/* Aparición al hacer scroll: agrega la clase "reveal" a las secciones
+     que quieras animar. El JavaScript agrega "visible" cuando entran
+     en pantalla. Sin JavaScript, el contenido se ve normal. */
+.js-reveal .reveal,
+.js-reveal .gallery-item {
+  opacity: 0;
+  transform: translateY(32px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.js-reveal .reveal.visible,
+.js-reveal .gallery-item.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Transición suave entre páginas del mismo sitio. */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation-duration: 0.35s;
+}
+
+@media (prefers-reduced-motion: reduce) {
   .hero .ubication-label,
   .hero .hero-main-title,
   .hero .hero-title,
@@ -788,74 +1151,12 @@ body.modal-open {
   .hero .hero-image,
   .hero .hero-image--book,
   .hero .hero-image--about,
-  .hero .personal-phrase {
-    animation: hero-entrada 0.9s ease both;
-  }
-  
-  .hero .hero-main-title,
-  .hero .hero-title {
-    animation-delay: 0.12s;
-  }
-  
-  .hero .subtitle-label {
-    animation-delay: 0.24s;
-  }
-  
-  .hero .text-paragraph,
-  .hero .description-paragraph,
-  .hero .personal-phrase {
-    animation-delay: 0.36s;
-  }
-  
-  .hero .hero-image,
-  .hero .hero-image--book,
-  .hero .hero-image--about {
-    animation-delay: 0.2s;
-  }
-  
-  /* Aparición al hacer scroll: agrega la clase "reveal" a las secciones
-     que quieras animar. El JavaScript agrega "visible" cuando entran
-     en pantalla. Sin JavaScript, el contenido se ve normal. */
-  .js-reveal .reveal,
-  .js-reveal .gallery-item {
-    opacity: 0;
-    transform: translateY(32px);
-    transition: opacity 0.8s ease, transform 0.8s ease;
-  }
-  
-  .js-reveal .reveal.visible,
-  .js-reveal .gallery-item.visible {
+  .hero .personal-phrase,
+  .reveal,
+  .gallery-item {
+    animation: none;
+    transition: none;
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
   }
-  
-  /* Transición suave entre páginas del mismo sitio. */
-  @view-transition {
-    navigation: auto;
-  }
-  
-  ::view-transition-old(root),
-  ::view-transition-new(root) {
-    animation-duration: 0.35s;
-  }
-  
-  @media (prefers-reduced-motion: reduce) {
-    .hero .ubication-label,
-    .hero .hero-main-title,
-    .hero .hero-title,
-    .hero .subtitle-label,
-    .hero .text-paragraph,
-    .hero .description-paragraph,
-    .hero .hero-image,
-    .hero .hero-image--book,
-    .hero .hero-image--about,
-    .hero .personal-phrase,
-    .reveal,
-    .gallery-item {
-      animation: none;
-      transition: none;
-      opacity: 1;
-      transform: none;
-    }
-  }
-  
+}

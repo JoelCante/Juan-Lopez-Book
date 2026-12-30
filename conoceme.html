@@ -25,9 +25,9 @@
     
           <nav class="main-nav" aria-label="Navegación principal">
             <ul>
-              <li><a href="index.html" aria-current="page">Inicio</a></li>
+              <li><a href="index.html">Inicio</a></li>
               <li><a  href="book.html">Book</a></li>
-              <li><a  class="active" href="conoceme.html">Sobre mí</a></li>
+              <li><a  class="active" href="conoceme.html" aria-current="page">Sobre mí</a></li>
               <li><a href="contacto.html">Contacto</a></li>
             </ul>
           </nav>
@@ -43,9 +43,9 @@
 <!--Menú móvil-->
       <nav class="mobile-menu" id="mobile-menu" aria-label="Navegación móvil">
         <ul>
-          <li><a href="index.html" aria-current="page">Inicio</a></li>
+          <li><a href="index.html">Inicio</a></li>
           <li><a   href="book.html">Book</a></li>
-          <li><a class="active" href="conoceme.html">Sobre mí</a></li>
+          <li><a class="active" href="conoceme.html" aria-current="page">Sobre mí</a></li>
           <li><a href="contacto.html">Contacto</a></li>
         </ul>
     
@@ -58,11 +58,11 @@
  
 <!--Hero principal-->      
 <main>
-    <section class="hero hero--compact">
+    <section class="hero">
         <div class="container hero-layout">
            <div class="hero-text-container text-container">
             <div class="title-container">
-                <p class="ubication-label">Madrid, España</p>
+                <p class="ubication-label">Fotógrafo con base en madrid, españa </p>
                 <h1 class="hero-title">
                     ¿Quién soy?
                 </h1>
@@ -76,8 +76,8 @@
          
          </div>
        
-         <div class="hero-image--about">
-          <img src="images/site-images/juan.png" alt="Foto by Juan Lopez">
+         <div class="hero-image--about reveal">
+          <img src="images/site-images/juan.webp" alt="Foto by Juan Lopez">
        </div> 
        </div>
   
@@ -88,19 +88,73 @@
 
       <section>
         <div class="text-about container">
-          <div class="logo-about">
+          <div class="logo-about reveal">
             <img src="images/site-images/logo.png" alt="logo by Juan Lopez">
+            <svg class="sparkles" viewBox="0 0 200 120" aria-hidden="true">
+              <g transform="translate(10 70)">
+                <path class="sparkle" style="--d: 0s" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"/>
+              </g>
+              <g transform="translate(150 30) scale(0.7)">
+                <path class="sparkle" style="--d: 0.6s" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"/>
+              </g>
+              <g transform="translate(105 90) scale(0.5)">
+                <path class="sparkle" style="--d: 1.2s" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"/>
+              </g>
+              <g transform="translate(95 5)">
+                <path class="sparkle" style="--d: 1.8s" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"/>
+              </g>
+              <g transform="translate(195 81) scale(0.5)">
+                <path class="sparkle" style="--d: 2.4s" d="M0 -10 L2.5 -2.5 L10 0 L2.5 2.5 L0 10 L-2.5 2.5 L-10 0 L-2.5 -2.5 Z"/>
+              </g>
+            </svg>
           </div>
-          <div class="about-text"> 
-            <p>Yorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, 
+          
+
+          <div class="about-paragraph"> 
+            <p class="reveal"> Soy <span class="text-blue">Juan López</span>, fotógrafo en Madrid. Llevo años contando historias con una cámara en la mano, buscando ese instante breve en el que la luz, la emoción y la verdad se encuentran. No persigo poses perfectas: persigo momentos reales, de esos que al mirarlos años después todavía se sienten vivos.
             </p>
-            <p>Yorem ipsum dolor sit amet, consectetur adipiscing elit. Etiam eu turpis molestie, dictum est a, mattis tellus. Sed dignissim, metus nec fringilla accumsan, risus sem sollicitudin lacus, ut interdum tellus elit sed risus. Maecenas eget condimentum velit, 
+            <p class="reveal">Trabajo en eventos, fotografía corporativa, moda y retrato. Cada encargo es distinto, pero mi forma de mirar es la misma: cercana, discreta y atenta a los detalles que otros pasan por alto. Una mirada, unas manos nerviosas, una risa que nadie esperaba. Ahí suele estar la foto.</p>
+          </div>
+        </div>
+        <div class="text-about reverse container">
+       
+          <div class="about-paragraph"> 
+            <p class="reveal">Madrid es mi escenario y también mi inspiración. Sus calles, su luz cambiante y su gente forman parte de mi trabajo, igual que el edificio que llevo en mi logotipo. Fotografo la ciudad como fotografo a las personas: con respeto, con curiosidad y sin forzar nada. 
             </p>
+            <p class="reveal">Si buscas imágenes honestas para tu evento, tu marca o tu historia personal, estaré encantado de acompañarte. Cuéntame qué quieres contar y lo convertimos en fotografías que no solo se vean bien, sino que digan algo de ti.
+            </p>
+           <div class="button-container"> <a class="button-blue"  href="contacto.html"> Cuéntame tu idea</a></div>
+          </div>
+          <div class="pic-about reveal">
+            <img src="images/site-images/retrato.webp" alt="fotografía by Juan Lopez">
           </div>
         </div>
       </section>
 
-
+      <section class="marquee">
+        <div class="marquee-track">
+          <ul>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li>Eventos</li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li><span class="text-blue">Corporativa</span></li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li>Moda</li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li><span class="text-blue">Retrato</span></li>
+          </ul>
+          <ul aria-hidden="true">
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li>Eventos</li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li><span class="text-blue">Corporativa</span></li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li>Moda</li>
+            <li><img class="star-img" src="images/site-images/star.svg" alt=""></li>
+            <li><span class="text-blue">Retrato</span></li>
+          </ul>
+        </div>
+      </section>
 
       <footer>
         <div class="container site-footer">
